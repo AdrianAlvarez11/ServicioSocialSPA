@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <title>Document</title>
+    <link href="/css/index.css?v=198" rel="stylesheet">
+    
+    <!--<script src="https://alcdn.msauth.net/browser/2.38.0/js/msal-browser.min.js"></script>-->
+    <script src="/scripts/login.js?v=2"></script>
+    <script src="/scripts/pwa.js?v=9" defer></script>
+</head>
+<body class="ui-spa body-login" data-role="login">
+    <main>
+        <div class="login-head">
+            <img src="/imgs/logo-itesrc.png" alt="Escudo del ITESRC">
+            <strong>Inicio de sesión</strong>
+        </div>
+
+        <div>
+            <p>Utiliza este botón para iniciar sesión con microsoft.</p>
+            <p class="error"></p>
+            <button class="btn" id="btnLogin">Acceder con microsoft</button>
+        </div>
+
+    </main>
+</body>
+</html>

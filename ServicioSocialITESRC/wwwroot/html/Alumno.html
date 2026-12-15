@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <title>Servicio social</title>
+    <link href="/css/index.css?v=198" rel="stylesheet">
+    
+    <script src="/scripts/alumno.js?v=115" defer></script>
+    <script src="/scripts/pwa.js?v=9" defer></script>
+</head>
+<body class="ui-spa " data-role="alumno">
+    <header>
+        <button type="button" id="label-navigation" class="icon-button" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars fa-2x text-primary"></i></button>
+        <nav class="invisible">
+            <ul>
+                <button data-target="expediente"> <i class="fa-regular fa-id-card"></i>  Expediente</button>
+                <button data-target="constancias_alumno"><i class="fa-solid fa-award"></i> Mis constancias</button>
+                <!-- Este ul es para navegación con comodidad de para programadores -->
+                <!-- Para ayudar a visualizar como se debe de ver la página en sus diferentes etapas -->
+                <!-- Solo se requiere el primer button y el ultimo para cerrar sesión -->
+                <!--<button data-target="expediente">Expediente</button>
+                <button data-target="expediente">Expediente</button>
+                <button data-target="expediente_con_reportes_habilitados">Expediente</button>
+                <button data-target="expediente_cancelado">Expediente</button>
+                <button data-target="carta_presentacion">carta Presentacion</button>-->
+                <button data-target="lista_tramites_cancelados"><i class="fa-solid fa-clock-rotate-left"></i> Trámites cancelados</button>
+                <button class="cerrar-sesion"><i class="fas fa-sign-out-alt me-2"></i> Cerrar sesión</button>
+            </ul>
+        </nav>
+        <a data-target="expediente" href="/html/Alumno.html#expediente" aria-label="Ir a mi expediente"><img src="/imgs/logo-itesrc.png" alt="Escudo del ITESRC" width="48" height="48"><span>ITESRC</span></a>
+    </header>
+
+    <main>
+        <div id="modalConfirmarEnvioArchivo" class="overlay invisible">
+            <div class="modal student-send-dialog" role="dialog" aria-modal="true" aria-labelledby="tituloConfirmarEnvio" aria-describedby="descripcionConfirmarEnvio">
+                <h2 id="tituloConfirmarEnvio">¿Enviar este documento?</h2>
+                <p id="descripcionConfirmarEnvio">Quedará en revisión y no podrás reemplazarlo hasta que sea evaluado.</p>
+                <p class="student-send-note">Verifica que el archivo sea el correcto antes de enviarlo.</p>
+                <div class="acciones">
+                    <button type="button" class="cancel" id="btnCancelarEnvioArchivo">Cancelar</button>
+                    <button type="button" class="submit" id="btnConfirmarEnvioArchivo">Enviar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Este es el expediente que tiene todos los elementos ocultos -->
+        <!-- Los demás son ejemplos de cómo debe de verse el expediente en diferentes momentos -->
+        <section id="expediente" hidden>
+        </section>
+
+
+
+<!--------   SOLICITUD  ----------->
+        <section id="solicitud" hidden>
+            <h2>Solicitud de servicio social</h2>
+            <form class="contenedor">
+                <div class="div-formulario full">
+                    <strong>Datos personales</strong>
+
+                    <label for="nombre_completo">Nombre completo:</label>
+                    <input id="nombre_completo" type="text" readonly required>
+
+                    <label for="sexo">Sexo:</label>
+                    <select id="sexo" required>
+                        <option value="" selected disabled hidden>Selecciona un sexo</option>
+                        <option value="H">Hombre</option>
+                        <option value="M">Mujer</option>
+                    </select>
+
+
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" required>
+                    <label for="domicilio" class="txt">Domicilio:</label>
+                    <textarea id="domicilio" required></textarea>
+
+                    <hr>
+
+                    <strong>Datos escolares</strong>
+
+                    <label for="num_control">Numero de control:</label>
+                    <input type="text" id="num_control" readonly required>
+
+                    <label for="correo">Correo institucional:</label>
+                    <input type="email" id="correo" readonly required>
+
+                    <label for="carrera">Carrera:</label>
+                    <select id="carrera" required>
+                        <option value="" selected disabled hidden>Carrera</option>
+
+                    </select>
+
+                    <label for="periodo">Periodo:</label>
+                    <input type="text" id="periodo" required>
+
+                    <label for="semestre">Semestre:</label>
+                    <select id="semestre" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                        <option>12</option>
+                    </select>
+
+                    <hr>
+
+                    <strong>Datos del Programa de servicio social</strong>
+
+                    <label for="dependencia">Dependencia:</label>
+                    <input type="text" id="dependencia" list="lista-dependencias" required>
+                    <datalist id="lista-dependencias"></datalist>
+
+                    <label for="titular">Titular de la dependecia:</label>
+                    <input type="text" id="titular" required>
+
+                    <label for="puesto">Puesto:</label>
+                    <input type="text" id="puesto" required>
+
+                    <label for="modalidad">Modalidad</label>
+
+                    <select id="modalidad">
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Interno</option>
+                        <option>Externo</option>
+                    </select>
+
+                    <label for="lugar">Lugar (Dirección completa):</label>
+                    <textarea id="lugar" required></textarea>
+
+                    <label for="programa">Nombre del programa:</label>
+                    <input type="text" id="programa" class="wide" required>
+
+                    <label for="programa_actividades">Programa de actividades:</label>
+                    <textarea id="programa_actividades" required></textarea>
+
+                    <label for="tipo_programa">Tipo de programa:</label>
+                    <select id="tipo_programa">
+                        <option value="" selected disabled hidden>--</option>
+
+                    </select>
+
+
+
+
+                    <label for="fecha_inicio">Fecha de inicio:</label>
+                    <input type="date" id="fecha_inicio" required>
+
+                    <label for="fecha_terminacion">Fecha de terminación:</label>
+                    <input type="date" id="fecha_terminacion" required>
+
+                    <label for="observaciones" class="txt" style="display: none;">Observaciones:</label>
+                    <textarea id="observaciones" readonly disabled style="display: none;"></textarea>
+
+                    <div class="validation-summary-errors"></div>
+                </div>
+
+                <div class="acciones">
+                    <button class="cancel" type="button" data-target="expediente">Cancelar</button>
+                    <button id="btnEnviarSolicitud" type="submit">Enviar</button>
+                </div>
+            </form>
+        </section>
+
+
+
+        <section id="expediente_aprobado" hidden>
+            <div class="div-perfil">
+                <strong>Ramiro Ronaldo Rodríguez Valverde</strong>
+                <span>221G0321</span>
+                <span>Octavo semestre</span>
+                <span for="pgbHoras">300 horas registradas</span>
+                <progress id="pgbHoras" value="300" max="480"></progress>
+            </div>
+            <hr>
+
+            <ul class="lista-documentos">
+                <li>
+                    <strong>Carta compromiso</strong>
+                    <button class="btn" data-target="carta_compromiso"><i class="fa-solid fa-upload"></i> Subir documento</button>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos">
+                <li>
+                    <strong>Carta compromiso</strong>
+                    <span class="badge y">En revision</span>
+                    <button class="btn" data-target="carta_compromiso"><i class="fa-solid fa-eye"></i> Ver</button>
+                </li>
+            </ul>
+
+            <!-- Una vez enviado debe decir editar carta -->
+            <ul class="lista-documentos">
+                <li>
+                    <strong>Carta compromiso</strong>
+                    <span class="badge r">Rechazado</span>
+                    <button class="btn abrir-modal" data-target="carta_compromiso"><i class="fas fa-pen"></i> Editar</button>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos">
+                <li>
+                    <strong>Carta compromiso</strong>
+                    <span class="badge g">Aprobado</span>
+                    <button class="btn" data-target="carta_compromiso"><i class="fa-solid fa-eye"></i> Ver</button>
+                </li>
+            </ul>
+        </section>
+
+        <!--CARTA COMPROMISO-->
+        <section id="carta_compromiso" hidden>
+            <h2>Carta compromiso</h2>
+            <form id="formCartaCompromiso">
+                <div class="medio-contenedor">
+                    <iframe id="iframeCartaCompromiso" src="/html/Waiting.html"></iframe>
+
+                    <div class="div-formulario">
+                        <strong>Instrucciones para cargar este documento:</strong>
+                        <ol>
+                            <li>Generar un PDF con sus datos.</li>
+                            <li>Verificar la información.</li>
+                            <li>Descargar e imprimir el documento.</li>
+                            <li>Firmar.</li>
+                            <li>Cargar.</li>
+                        </ol>
+
+                        <label>Generar PDF:</label>
+                        <a type="button" class="btn" href="/api/alumno/CartaCompromiso/generar" target="_blank">Generar PDF</a>
+
+
+                        <label for="carta_compromiso_firmada">Archivo firmado:</label>
+                        <input id="carta_compromiso_firmada" type="file" required accept="application/pdf" />
+                        <div id="cartaCompromisoErrors" class="validation-summary-errors"></div>
+                    </div>
+                    <div class="acciones">
+                        <button class="cancel" type="button" data-target="expediente">Cancelar</button>
+                        <button type="submit">Cargar</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!--CARTA PRESENTACION-->
+        <section id="carta_presentacion" hidden>
+            <h2>Carta de presentación</h2>
+            <form id="formCartaPresentacion">
+                <div class="medio-contenedor">
+                    <iframe id="iframeCartaPresentacion" src="/html/Waiting.html"></iframe>
+
+                    <div class="div-formulario">
+                        <strong>Instrucciones para cargar este documento:</strong>
+                        <ol>
+                            <li>Pedir tu carta en el departamento de vinculación.</li>
+                            <li>Verificar la información.</li>
+                            <li>Firma de la dependencia.</li>
+                            <li>Cargar.</li>
+                        </ol>
+
+                        <label for="carta_presentacion_firmada">Archivo firmado:</label>
+                        <input id="carta_presentacion_firmada" type="file" required accept="application/pdf" />
+                        <div id="cartaPresentacionErrors" class="validation-summary-errors"></div>
+                    </div>
+                    <div class="acciones">
+                        <button class="cancel" type="button" data-target="expediente">Cancelar</button>
+                        <button type="submit">Cargar</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+
+        <!--<section id="expediente_con_reportes_habilitados" hidden>
+        <div class="div-perfil">
+            <strong>Ramiro Ronaldo Rodríguez Valverde</strong>
+            <span>221G0321</span>
+            <span>Octavo semestre</span>
+            <span for="pgbHoras">300 horas registradas</span>
+            <progress id="pgbHoras" value="300" max="480"></progress>
+        </div>
+        <hr>
+
+        <button class="btn" data-target="reporte_bimestral"><i class="fa-solid fa-upload"></i> Subir reporte bimestral</button>
+
+        <ul class="lista-documentos">
+            <li>
+                <strong>Segundo reporte bimestral</strong>
+                <span class="badge r">Rechazado</span>
+                <button class="btn" data-target="reporte_bimestral"><i class="fas fa-pen"></i> Editar</button>
+            </li>
+
+            <li>
+                <strong>Primer reporte bimestral</strong>
+                <span class="badge g">Aprobado</span>
+                <button class="btn" data-target="reporte_bimestral"><i class="fa-solid fa-eye"></i> Ver</button>
+            </li>
+
+            <li>
+                <strong>Carta de presentación</strong>
+                <span class="badge g">Aprobado</span>
+                <button class="btn" data-target="carta_presentacion"><i class="fa-solid fa-eye"></i> Ver</button>
+            </li>
+
+            <li>
+                <strong>Carta compromiso</strong>
+                <span class="badge g">Aprobado</span>
+                <button class="btn" data-target="carta_compromiso"><i class="fa-solid fa-eye"></i> Ver</button>
+            </li>
+
+            <li>
+                <strong>Solicitud de servicio social</strong>
+                <span class="badge g">Aprobado</span>
+                <button class="btn" data-target="solicitud"><i class="fa-solid fa-eye"></i> Ver</button>
+            </li>
+        </ul>
+
+    </section>-->
+        <!--REPORTES-->
+        <section id="reporte_bimestral" hidden>
+            <h2>Reporte bimestral</h2>
+            <form class="contenedor">
+
+                <div class="div-formulario">
+                    <strong>Instrucciones para cargar este documento:</strong>
+                    <ol>
+                        <li>Llenar todos los datos del reporte bimestral.</li>
+                        <li>Generar un PDF.</li>
+                        <li>Descargar e imprimir el documento.</li>
+                        <li>Llevar a firmar el documento a su dependencia.</li>
+                        <li>Cargar el documento firmado.</li>
+                    </ol>
+                </div>
+                <hr>
+                <div class="div-formulario full">
+                    <strong>Datos generales</strong>
+
+                    <label for="no_reporte">Reporte numero:</label>
+                    <input type="number" id="no_reporte" class="read-only" value="1" readonly>
+
+                    <label for="inicio_periodo">Inicio del periodo:</label>
+                    <input type="date" id="inicio_periodo" required>
+
+                    <label for="fin_periodo">Fin del periodo:</label>
+                    <input type="date" id="fin_periodo" required>
+
+                    <label for="horas">Horas reportadas:</label>
+                    <input type="number" id="horas" min="1" required>
+
+                    <label for="descripcion_act" class="txt">Descripción de actividades:</label>
+                    <textarea id="descripcion_act" required></textarea>
+
+
+                    <hr>
+
+                    <strong>Evaluación de actividades por el prestador de servicios</strong>
+
+                    <label for="evaluacion_actividades_1" class="evaluacion">¿Consideras importante la realización del Servicio Social? </label>
+                    <select id="evaluacion_actividades_1" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_2" class="evaluacion">¿Consideras que las actividades que realizaste son pertinentes a los fines del Servicio Social? </label>
+                    <select id="evaluacion_actividades_2" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_3" class="evaluacion">¿Consideras que las actividades que realizaste contribuyen a tu formación integral?</label>
+                    <select id="evaluacion_actividades_3" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_4" class="evaluacion">¿Contribuiste en actividades de beneficio social comunitario?</label>
+                    <select id="evaluacion_actividades_4" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_5" class="evaluacion">¿Contribuiste en actividades de protección al medio ambiente? </label>
+                    <select id="evaluacion_actividades_5" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_6" class="evaluacion">¿Cómo consideras que las competencias que adquiriste en la escuela contribuyeron a atender asertivamente las actividades de servicio social?</label>
+                    <select id="evaluacion_actividades_6" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_7" class="evaluacion">¿Consideras que sería factible continuar con este proyecto de Servicio Social a un proyecto de Residencias Profesionales, proyecto integrador, proyecto de investigación o desarrollo tecnológico?</label>
+                    <select id="evaluacion_actividades_7" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_8" class="evaluacion">¿Recomendarías a otro estudiante realizar su Servicio Social en la dependencia donde lo realizaste? </label>
+                    <select id="evaluacion_actividades_8" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_observaciones" class="txt">Observaciones:</label>
+                    <textarea id="evaluacion_actividades_observaciones"></textarea>
+
+                    <hr>
+
+                    <strong>Autoevaluación cualitativa del prestador de servicios</strong>
+
+                    <label for="autoevaluacion_1" class="evaluacion">Cumplí en tiempo y forma con las actividades encomendadas alcanzando los objetivos. </label>
+                    <select id="autoevaluacion_1" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_2" class="evaluacion">Trabajé en equipo y me adapté a nuevas situaciones.</label>
+                    <select id="autoevaluacion_2" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_3" class="evaluacion">Mostré liderazgo en las actividades encomendadas.</label>
+                    <select id="autoevaluacion_3" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_4" class="evaluacion">Organicé mi tiempo y trabajé de manera proactiva.</label>
+                    <select id="autoevaluacion_4" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_5" class="evaluacion">Interpreté la realidad y me sensibilicé aportando soluciones a la problemática con la actividad complementaria.</label>
+                    <select id="autoevaluacion_5" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_6" class="evaluacion">Realicé sugerencias innovadoras para beneficio o mejora del programa en el que participa.</label>
+                    <select id="autoevaluacion_6" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_7" class="evaluacion">Tuve iniciativa para ayudar en las actividades encomendadas y mostré espíritu de servicio.</label>
+                    <select id="autoevaluacion_7" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_observaciones" class="txt">Observaciones:</label>
+                    <textarea id="autoevaluacion_observaciones"></textarea>
+
+
+                    <hr>
+
+                    <strong>Datos del evaluador</strong>
+
+                    <label for="nombre_evaluador">Nombre del evaluador:</label>
+                    <input type="text" id="nombre_evaluador" class="wide" required>
+
+                    <label for="cargo_evaluador">Cargo del evaluador:</label>
+                    <input type="text" id="cargo_evaluador" required>
+
+                    <label for="fecha_evaluacion">Fecha de evaluación:</label>
+                    <input type="date" id="fecha_evaluacion" required>
+
+
+                </div>
+
+                <hr id="separadorGenerarReportePdfInicio">
+                <div class="div-formulario full" id="seccionGenerarReportePdf">
+                    <label>Generar PDF:</label>
+                    <a class="btn wide" id="btnGenerarReportePdf" href="#" target="_blank">Generar PDF</a>
+                </div>
+                <hr id="separadorGenerarReportePdfFin">
+
+            </form>
+            <form id="formSubirReporteBimestral" class="contenedor">
+                <div class="medio-contenedor">
+                    <iframe id="iframeReporteBimestral" src="/html/Waiting.html"></iframe>
+                    <div class="div-formulario">
+                        <label for="reporte_firmado">Archivo firmado:</label>
+                        <input id="reporte_firmado" type="file" accept="application/pdf" />
+                        <small>Sube el reporte firmado y sellado por tu dependencia.</small>
+                        <div id="erroresReporteBimestral" class="validation-summary-errors"></div>
+                    </div>
+                </div>
+                <div class="acciones">
+                    <button class="cancel" type="button" data-target="expediente">Cancelar</button>
+                    <button id="btnEnviarReporteBimestral" type="submit">Enviar</button>
+                </div>
+            </form>
+        </section>
+
+        <!--CARTA TERMINACION-->
+
+        <section id="carta_terminacion" hidden>
+            <h2>Carta de terminación</h2>
+            <form id="formCartaTerminacion">
+                <div class="medio-contenedor">
+                    <iframe id="iframeCartaTerminacion" src="/html/Waiting.html"></iframe>
+
+                    <div class="div-formulario">
+                        <strong>Instrucciones para cargar este documento:</strong>
+                        <ol>
+                            <li>Descargar la carta de terminación de ejemplo.</li>
+                            <li>Mostrarla y pedir una similar a tu dependencia.</li>
+                            <li>Asegurarse de que esté firmada.</li>
+                            <li>Cargar.</li>
+                        </ol>
+
+                        <label>Carta de terminación de ejemplo:</label>
+                        <a class="btn" href="/CartaTerminacion/CartaTerminacionEjemplo.pdf" target="_blank">Descargar carta de ejemplo</a>
+                        <label for="carta_terminacion_firmada">Carta firmada:</label>
+                        <input id="carta_terminacion_firmada" type="file" required accept="application/pdf" />
+                        <div id="cartaTerminacionErrors" class="validation-summary-errors"></div>
+                    </div>
+                    <div class="acciones">
+                        <button class="cancel" type="button" data-target="expediente">Cancelar</button>
+                        <button type="submit">Cargar</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section id="expediente_cancelado" hidden>
+            <div class="div-perfil">
+                <strong>Ramiro Ronaldo Rodríguez Valverde</strong>
+                <span>221G0321</span>
+                <span>Octavo semestre</span>
+                <span class="badge r">Cancelado</span>
+            </div>
+            <hr>
+
+            <ul class="lista-documentos">
+                <li>
+                    <strong>Primer reporte bimestral</strong>
+                    <span>10 enero 2026</span>
+                    <button class="btn" data-target="documento"><i class="fa-solid fa-eye"></i> Ver</button>
+                </li>
+                <li>
+                    <strong>Reporte bimestral</strong>
+                    <span>10 enero 2026</span>
+                    <button class="btn abrir-modal" data-target="documento"><i class="fa-solid fa-eye"></i> Ver</button>
+                </li>
+
+                <li>
+                    <strong>Reporte bimestral</strong>
+                    <span>20 febrero 2026</span>
+                    <button class="btn abrir-modal" data-target="documento"><i class="fa-solid fa-eye"></i> Ver</button>
+                </li>
+
+                <li>
+                    <strong>Reporte bimestral</strong>
+                    <span>30 marzo 2026</span>
+                    <button class="btn abrir-modal" data-target="documento"><i class="fa-solid fa-eye"></i> Ver</button>
+                </li>
+            </ul>
+
+        </section>
+
+
+
+        <section id="lista_tramites_cancelados" class="module-expedientes student-cancelled-history" hidden>
+            <h2>Trámites cancelados</h2>
+            <div class="history-identity student-history-identity" id="perfil-historial-alumno"><h2 class="student-loading-placeholder" aria-hidden="true">&nbsp;</h2><p class="student-loading-placeholder student-loading-control" aria-hidden="true">&nbsp;</p></div>
+            <h2 class="history-title">Historial</h2><p class="muted history-order">Los trámites más recientes aparecen primero.</p>
+            <ul class="history-list" id="lista-historial-alumno">
+                <li class="history-state ui-loading-lines" role="status" aria-label="Cargando historial"></li>
+            </ul>
+
+        </section>
+
+        <section id="constancias_alumno" hidden>
+            <h2>Mis constancias</h2>
+            <div id="resumen-constancias-alumno" class="div-perfil student-certificate-summary">
+                <div aria-hidden="true"><h2 class="student-loading-placeholder">&nbsp;</h2><p class="student-loading-placeholder student-loading-control">&nbsp;</p></div>
+                <div aria-hidden="true"><p class="student-loading-placeholder student-loading-caption">&nbsp;</p><strong class="student-loading-placeholder student-loading-hours">&nbsp;</strong></div>
+            </div>
+            <div class="student-certificates" id="lista-constancias-alumno">
+                <h2>Constancias activas</h2>
+                <ul class="student-certificate-list"><li class="student-certificate-state ui-loading-lines" role="status" aria-label="Cargando constancias"></li></ul>
+            </div>
+        </section>
+
+        <section id="tramite_cancelado" hidden>
+            <button id="btn-regresar-historial-alumno" type="button" class="detail-back ui-back ui-standard-back" aria-label="Volver al historial" data-standard-back="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>Volver</span></button>
+            <div class="div-perfil" id="perfil-tramite-cancelado-alumno"></div>
+            <div id="documentos-tramite-cancelado-alumno"></div>
+
+        </section>
+
+    </main>
+</body>
+</html>

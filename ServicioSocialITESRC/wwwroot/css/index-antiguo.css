@@ -1,0 +1,1332 @@
+:root {
+
+    --primaryColor: #1f3c88;
+
+    --accentColor: #365dc1;
+    --cancelColor: #878787;
+
+    --accentColorHover: #406fe7;
+    --cancelColorHover: #adadad;
+
+    --mainBackground : #f1f3f6; 
+    --secondaryBackground: #ffffff;
+    --borderColor: #ccc;
+    --colorRecuadro: #e5e7eb; 
+    
+
+    --TextoClaro: #e6f0f1;
+
+    --Green : #1cb03a;
+    --Yellow : #fde935;
+    --Orange : #ed7d31;
+    --Red : #ff0000;
+    --LightRed : #ff7575;
+
+}
+
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: var(--mainBackground);
+}
+
+body.body-login {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #244D90 77%, #1B396A 100%);
+    height: 100%;
+    margin: 0;
+}
+
+body.body-login main {
+    min-width: 350px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+}
+
+body.body-login main div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, #3570D0 0%, #244D90 100%);
+    padding: 5%;
+    border-radius: 1.6em 1.6em 0 0;
+    
+}
+
+body.body-login main div:first-child img {
+    width: 150px;
+}
+
+body.body-login main div:first-child strong{
+    font-size: 2.1em;
+    color: var(--TextoClaro);
+    margin: 0.5em 0;
+    line-break: strict;
+    text-align: center;
+}
+
+body.body-login main div {
+    background-color: var(--secondaryBackground);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5%;
+    font-size: 1.2em;
+    border-radius: 0 0 1.6em 1.6em;
+}
+
+body.body-login main div p {
+margin: 0.5em 0;
+}
+
+/* body.body-login main form input {
+    font-size: 1.2rem;
+    padding: 3px 4px;
+    margin-bottom: 10px;
+}
+
+body.body-login main form button  {
+    align-self: center;
+    font-size: 1.4rem;
+    padding: 8px 16px;
+} */
+
+header {
+    background-color: var(--primaryColor);
+    display: flex;
+    padding: 2px 10px;
+    gap: 0.5em;
+}
+
+header label {
+    color: whitesmoke;
+    font-size: 13px;
+}
+
+header nav ul {
+    z-index: 20;
+    list-style: none;
+    padding: 0;
+    position: absolute;
+    top: 43px;
+    cursor: pointer;
+    background-color: var(--secondaryBackground);
+    border: 1px outset var(--borderColor);
+    display: flex;
+    flex-direction: column;
+}
+
+header nav ul button, header nav ul a {
+    background-color: var(--secondaryBackground);
+    border: none;
+    text-align: start;
+    font-size: 1.1em;
+    color: black;
+    padding: 4px 6px 1px 6px;    
+    cursor: pointer;
+}
+
+header nav ul button i, header nav ul a i {
+    color: var(--accentColor);
+}
+
+
+.invisible {
+    visibility: hidden;
+}
+
+header nav ul :hover {
+    background-color: var(--mainBackground);
+}
+
+header nav ul li {
+    padding: 3px 5px;
+    border-bottom: 1px inset var(--borderColor);   
+}
+
+header nav ul .cerrar-sesion, header nav ul .cerrar-sesion i {
+    color: var(--Red);
+}
+
+a{
+    text-decoration: none;
+}
+
+
+header img {
+    height: 50px;
+    margin: 0.4em 0;
+}
+
+header label {
+    display: flex;
+    align-self:center;
+    align-items: center;
+    font-weight: bold;
+}
+
+header label span {
+    color: var(--TextoClaro);
+    font-size: 1.3em;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    margin: 2.5%;
+    background-color: var(--secondaryBackground);
+    border: 1px solid var(--borderColor);
+    padding: 1em;
+}
+
+main section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+main h2 {
+    color: var(--accentColor);
+    font-size: 2.2em;
+    display: block;
+    margin: 10px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--accentColor);
+}
+
+h2.warning {
+    color: var(--Red);
+    border-bottom: 3px solid #d83d3d;
+}
+
+main .btn {
+    display: block;
+    background-color: var(--primaryColor);
+    color: var(--TextoClaro);
+    position: relative;
+    align-self: flex-end;
+    width: fit-content;
+    margin: 0.5em 0.8em;
+    padding: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+main div:first{
+    margin: 10px 0;
+    border: 1px solid var(--borderColor);
+    overflow-x: auto;
+}
+
+main h3 {
+    font-size: 1.5em;
+    display: block;
+    margin: 7px 0;
+}
+
+
+section[hidden] {
+    display: none !important;
+}
+
+main .section-dashboard {
+    border: none;
+    background-color: var(--secondaryBackground);
+}
+
+main .section-dashboard div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--mainBackground);
+    margin: 0.5em;
+    padding: 1em;
+    font-size: 1.3em;
+    width: calc(100% - 3em);
+    gap: 1em;
+    text-align: center;
+}
+
+main .section-dashboard div > *:last-child {
+    font-weight: bold;
+    font-size: 1.6em;
+    align-self: center;
+}
+
+main .section-filtros {
+    border-top: none;
+    border-right: none;
+    border-left: none;
+    border-bottom: 2px solid var(--cancelColor);
+    padding-bottom: 1em;
+    margin: 0 0.3em 1em 0.3em;
+}
+
+
+main .section-filtros form {
+    width: calc(100% -1em);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    overflow-x: auto;
+    align-items: center;
+    background-color: var(--colorRecuadro);
+    padding: 0.3em 0.4em 1em 0.4em;
+    border-radius: 10px;
+}
+
+main .section-filtros form input[type="text"], main .section-filtros form select {
+    gap: 2px 0;
+}
+
+main .section-filtros form input[type="button"] {
+    grid-column: 2;
+    padding: 4px;
+    background-color: var(--primaryColor);
+    color: var(--TextoClaro);
+    margin: 0 0 0 auto;
+    width: 100%;
+    padding: 4px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 3px;
+
+}
+
+main .section-tabla {
+    background-color: var(--secondaryBackground);
+    border-color: var(--borderColor);
+    margin: 10px 10px;
+    padding: 10px;
+    border: 1px solid var(--borderColor);
+    overflow: auto;
+}
+
+main .section-tabla > div:first-child {
+    display: flex;
+    align-items: center;
+    position: sticky;
+    left: 0;
+    border-bottom: 1px solid black;
+}
+
+main .section-tabla > div:first-child i {
+    font-size: 24px;
+    margin-left: auto;
+}
+
+main .section-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    
+    
+}
+
+main .section-tabla table tbody tr {
+    transition: color 0.2s;
+    transition: all 0.2s ease;
+}
+
+main .section-tabla table tbody tr td {
+    min-width: 110px;
+    text-align: center;
+    border-bottom: 2px solid var(--borderColor);
+    word-break: auto-phrase;
+    height: 35px;
+}
+
+/* por el momento deprecado */
+/* main .section-tabla table tbody tr td button {
+    background: none;
+    border: none;
+    color: var(--accentColor);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 5px 0;
+    transition: color 0.2s;
+    font-size: 1em;
+    transition: all 0.2s ease;
+}
+*/
+
+main .section-tabla table tbody tr:hover {
+    color: var(--accentColorHover);
+    /* text-decoration: underline; */
+    background-color: var(--colorRecuadro);
+    transform:translateY(-1.9px);
+} 
+
+main .section-tabla table thead {
+    min-width: 110px;
+    text-align: center;
+    border-bottom: 2px solid var(--borderColor);
+    word-break: auto-phrase;
+    height: 35px;
+}
+
+main .section-tabla .table-expediente tbody tr td:first-child > div {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    overflow-x: scroll;
+}
+
+main .section-tabla .table-expediente tbody tr td:nth-child(3) {
+    min-width: 250px;
+}
+
+i, .fa-solid, .fa-circle {
+    align-content: center;
+    justify-content: center;
+}
+
+main .section-tabla table td div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+main .section-tabla div button {
+    margin: 0.3em 0.5em;
+}
+
+.div-table-wrap {
+    max-height: 1000px;
+    overflow-y: auto;
+    transition: max-height 0.3s ease-out;
+    
+}
+
+.div-table-wrap table thead{
+    background-color: white;
+    z-index: 10;
+}
+
+
+main .section-tabla > button {
+    margin: 0em 0.7em 0.5em auto;
+}
+
+.section-tabla .table-carreras thead tr th:nth-child(1),
+.section-tabla .table-carreras tbody tr td:nth-child(1) {
+    min-width: 195px;
+    text-align: start;
+    padding-left: 10px;
+}
+
+.section-tabla .table-carreras thead tr th:nth-child(2),
+.section-tabla .table-carreras tbody tr td:nth-child(2) {
+    min-width: 70px;
+}
+
+nav.paginacion {
+    display: flex;
+    margin: 5px 10px;
+    align-self: end;
+    width: fit-content;
+    border: 1px solid black;
+}
+
+nav.paginacion span {
+    font-size: 1em;
+    display: block;
+    text-align: end;
+    padding: 2px 5px;
+    text-align: center;
+    width: 40px;
+}
+
+
+nav.paginacion button {
+    font-size: 1em;
+    border: none;
+    vertical-align: middle;
+    padding: 0;
+    transition: all 0.2s ease;
+} 
+
+nav.paginacion button i {
+    padding: 0;
+}
+
+nav.paginacion button:hover {
+    color: white;
+    background-color: var(--accentColor);    
+}
+
+.btn-toggle {
+    transition: transform 0.3s ease;
+}
+
+    .lista-documentos, .lista-tramites {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .lista-documentos li, .lista-tramites li {
+        display: flex;
+        flex-direction: column;
+        padding: 0.6em;
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+    }
+
+    .lista-documentos li:hover, .lista-tramites li:hover {
+        border-color: #2b4c9b;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transform: translateY(-2px);
+    }
+
+    .lista-documentos li.notificacion-destino {
+        border: 2px solid #2b4c9b;
+        background: #eef3ff;
+    }
+
+    .lista-documentos li strong {
+        font-size: 1.3em;
+    }
+    
+    .lista-documentos h3{
+        margin: 7px 0 7px 13px;
+    }
+
+    .lista-tramites li {
+        background: #f8fbff;
+    }
+
+    .lista-tramites li strong {
+        font-size: 1.2em;
+        margin-bottom: 9px;
+    }
+
+    .lista-tramites li span {
+        margin-bottom: 5px;
+    }
+
+    .lista-tramites li button {
+        margin: 0.5em 0.2em;
+    }
+
+
+.recuadro {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--colorRecuadro);
+    margin: 0.4em;
+    padding: 0.6em;
+    border-radius: 0.5em;
+    overflow-x: auto;
+}
+
+.recuadro strong{
+    font-size: 1.3em;
+}
+
+.recuadro span{
+    font-size: 1.1em;
+}
+
+.recuadro .btn, .recuadro .acciones, .lista-documentos li .btn, .lista-documentos li .acciones {
+    justify-self: end;
+    margin: 0.2em;
+    font-size: 1.1em;
+    transition: all 0.2s ease;
+}
+
+.recuadro .btn:hover, .lista-documentos li .btn:hover, .section-filtros form input[type="button"]:hover {
+    background-color: var(--accentColorHover);
+}
+
+.recuadro .acciones, .lista-documentos li .acciones {
+    display: flex;
+    justify-content: end;
+    margin-right: 0;
+}
+
+.recuadro span {
+    grid-column: 1;
+    margin: 0.2em;
+    font-size: 1.2rem;
+}
+
+
+nav.tabs {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 2px solid var(--borderColor);
+    margin: 0 0 1em 0.6em;
+    overflow-x: clip;
+}
+
+.tab-button {
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    cursor: pointer;
+    background-color: #f5f5f5;
+    border-radius: 6px 6px 0 0; 
+    margin-right: 5px;
+    transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+    background-color: var(--colorRecuadro);
+}
+
+.tab-button.active {
+    background-color: #ffffff;
+    border-color: var(--borderColor);
+    border-bottom: 2px solid #ffffff;
+    margin-bottom: -2px;
+    font-weight: bold;
+    color: #1a4294;
+}
+
+.oculto {
+    overflow-y: hidden;
+    max-height: 0px;
+    transition: max-height 0.3s ease-out;
+}
+
+.overlay {
+    position: fixed;
+    background: #44444480;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    justify-items: center;
+    overflow: auto;
+}
+
+.overlay .modal {
+    background-color: var(--secondaryBackground);
+    width: calc(100% - 3em);
+    height: fit-content;
+    justify-self: center;
+    margin: 4.5em 1.5em 0 1.5em;
+    border: 2px solid var(--borderColor);
+}
+
+.overlay .modal h2 {
+    margin-top: 0.6em;
+}
+
+.modal form, .div-formulario {
+    margin-top: 10px;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.1rem;
+    padding: 1em 0.6em;
+}
+
+.modal form label, .div-formulario label {
+    margin-top: 0.5em;
+}
+
+.modal form input, .modal form textarea, .modal form select, .div-formulario input[type="text"], .div-formulario textarea, .div-formulario input, .div-formulario select {
+    padding: 3px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.modal form textarea {
+    line-height: 1.3;
+}
+
+.modal form input[type="file"], .div-formulario input[type="file"] {
+    border: 1px solid black;
+    font-size: 1.2rem;
+}
+
+.modal form input[type="datetime"] {
+    font-size: 1.3rem;
+}
+
+.modal form .recuadro-imagen {
+
+    border-radius: 10px;
+    background-color: var(--mainBackground);
+    height: 170px;
+    border: 1px solid black;
+    box-shadow: 2px 3px 2px #f9f7f7;   
+    width: 90%;
+    max-width: 470px;
+    align-self: center;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.modal form img {
+    height: 170px;
+    width: 95%;
+    max-width: 430px;
+    justify-self: center;
+}
+
+
+.modal input.read-only, input.read-only {
+    background-color: #f2f0f5;
+}
+
+textarea {
+    resize: none;
+    min-height: 130px;
+}
+
+.div-formulario.full textarea {
+    min-height: 72px;
+}
+
+.div-formulario.full hr {
+    margin: 1.5em 0;
+    border: 1px solid var(--borderColor);
+}
+
+.div-formulario.full strong {
+    font-size: 1.4em;
+}
+
+.validation-summary-errors {
+    margin: 0.25rem;
+    height: 20px;
+}
+
+.validation-summary-errors .error, .error {
+    margin: 0px 0;
+    color: var(--Red);
+    font-size: 0.9em;
+    line-height: 0.9em;
+}
+
+.modal .acciones,  .medio-contenedor .acciones, .form-acciones, .contenedor .acciones {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border);
+    padding: 0.5rem 0rem;
+    margin: 0.4em 0.1em 0.2em 0.1em;
+    gap: 10px;
+    overflow-x: hidden;
+    align-self: end;
+}
+
+.modal .acciones > *, .medio-contenedor .acciones > * , .form-acciones > *, .contenedor .acciones > * {
+    width: 100px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 1.2em;
+    align-content: center;
+    border: none;
+    color: var(--TextoClaro);
+    padding: 3px 5px;
+}
+
+
+.acciones .cancel {
+    background-color: var(--cancelColor);
+    transition: background-color 0.2s ease;
+}
+
+.acciones .cancel:hover {
+    background-color: var(--cancelColorHover);
+}
+
+.reject{
+    background-color: var(--Red) !important;
+    transition: background-color 0.2s ease;
+}
+
+.acciones .reject:hover, .form-acciones .reject:hover {
+    background-color: var(--LightRed) !important;
+}
+
+.acciones button[type="submit"], .submit, main .btn:hover  {
+    background-color: var(--accentColor);
+    transition: background-color 0.2s ease;
+}
+
+.acciones button[type="submit"]:hover, .submit:hover {
+    background-color: var(--accentColorHover);
+}
+
+.medio-contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: auto;
+}
+
+.medio-contenedor iframe {
+    min-height: 360px;
+    height: 360px;
+    width: 90%;
+    overflow: hidden;
+    justify-self: center;
+    border: none;
+    display: block;
+}
+
+.medio-contenedor .div-formulario {
+    justify-self: center;
+    width: calc(100% - 2em);
+    order: -1;
+}
+
+.div-formulario ol {
+    margin: 0;
+}
+ol li::marker {
+    color: var(--accentColor);
+    font-weight: bold;
+}
+
+.div-formulario button, .div-formulario a {
+    margin: 0.5em 1em;
+    width: calc(100% - 2em);
+    justify-self: center;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.div-formulario fieldset {
+    display: flex;
+    align-items: flex-start;
+}
+
+.div-formulario fieldset label {
+    margin: 0 6px 0 0;
+}
+
+section .div-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background-color: #f8fbff;
+    padding: 1em;
+    border-radius: 0.5em;
+    margin: 0.3em 0;
+}
+
+section .div-perfil strong {
+    font-size: 1.2em;
+}
+
+section .div-perfil span {
+    font-size: 1.1em;
+}
+
+section .div-perfil span:nth-child(4) {
+    margin-top: 10px;
+}
+
+
+section .div-perfil progress {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 16px;
+    border: 1px solid var(--borderColor);
+    border-radius: 10px;   
+    overflow: hidden;       
+}
+
+section .div-perfil progress::-webkit-progress-bar {
+    background-color: var(--mainBackground);
+}
+
+section .div-perfil progress::-webkit-progress-value {
+    background-color: var(--Green);
+    transition: width 0.5s ease;
+}
+
+section .div-perfil div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+}
+
+section .div-perfil div button{
+    margin: 0.2em 0;
+}
+
+section hr {
+    margin: 0.5em 0.5em;
+    border: 2px solid var(--borderColor);
+}
+
+.badge {
+    max-width: 115px;
+    padding: 3px 5px;
+    text-align: center;
+    border-radius: 0.6em;
+    color: white;
+    font-weight: 600;
+    height: fit-content;
+}
+
+.y {
+    background-color: var(--Yellow);
+}
+
+.r {
+    background-color: var(--Red);
+}
+
+.g {
+    background-color: var(--Green);
+}
+
+tbody tr td .badge {
+    display: inline-block;
+    align-self: stretch;
+    width: 90px;
+}
+
+@media (min-width : 470px) {
+
+    body.body-login main {
+        width: 70%;
+        max-width: 450px;
+    }
+
+    body.body-login main div:first-child img {
+        width: 165px;
+    }
+
+    body.body-login main div:first-child strong{
+        font-size: 2.3em;
+        color: var(--TextoClaro);
+        margin: 0.25em 0 0.15em 0;
+    }
+
+    body.body-login main form {
+        font-size: 1.4em;
+    }
+
+    body.body-login main form input {
+        font-size: 1.4rem;
+        padding: 5px 8px;
+    }
+
+    body.body-login main form button  {
+        font-size: 1.6rem;
+        padding: 10px 16px;
+    }
+
+    header label {
+        font-size: 14px;
+    }
+
+    header img {
+        height: 58px;
+        margin: 0.3em 0;
+    }
+
+    main .section-dashboard div {
+        flex-direction: row;
+    }
+
+    main .section-filtros form {
+        gap: 5px;
+        font-size: 1rem;
+    }
+    
+    main .section-tabla > div:first-child i {
+        font-size: 28px;
+    }
+
+    .overlay .modal {
+        max-width: 570px;
+        margin: 7em 1.5em 0 1.5em;
+    }
+
+    .medio-contenedor iframe {
+        height: 50vh;
+        margin: 0.4em 0;
+    }
+
+    section .div-perfil strong {
+        font-size: 1.3em;
+    }
+
+    section .div-perfil span {
+        font-size: 1.2em;
+    }
+
+    section .div-perfil progress {
+        height: 20px;
+    }
+
+    .lista-tramites li button {
+        grid-column: 2;
+        justify-self: flex-end;
+    }
+
+    .lista-tramites li .badge {
+        justify-self: end;
+        font-size: 17px;
+        margin: 0.3em;
+        margin: 0 0.2em 5px 0.2em;
+    }
+}
+
+
+@media (min-width : 620px) {
+
+    body.body-login main div:first-child img {
+        width: 175px;
+    }
+
+    body.body-login main div:first-child strong{
+        font-size: 2.5em;
+        margin: 0.35em 0 0.1em 0;
+    }
+
+    body.body-login main form {
+        font-size: 1.45em;
+        gap: 7px;
+    }
+
+    body.body-login main form button  {
+        font-size: 1.7rem;
+    }
+
+    main .section-dashboard {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        justify-items: center;
+    } 
+
+    main .section-dashboard div {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin: 0.3em;
+    }
+    
+    main .section-filtros form {
+        grid-template-columns: 0.8fr 1fr 1fr 1.1fr;
+    }
+
+    main .section-filtros form input[type="button"] {
+        grid-column: span 2;
+        padding: 2px 0;
+    }
+
+    main .section-filtros form input[type="text"], main .section-filtros form select {
+        padding: 2px 0;
+        margin-right: 4px;
+    }
+
+    nav.paginacion {
+        margin: 5px 30px;
+    }
+
+    nav.paginacion span, nav.paginacion button {
+        padding: 4px 3px;
+        font-size: 1.1em;
+    }
+    .recuadro, .lista-documentos li {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        align-items: center;
+    }
+
+    .recuadro .btn, .recuadro .acciones, .lista-documentos li .btn, .lista-documentos li .acciones {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .recuadro span, .lista-documentos li span {
+        grid-column: 1;
+        margin: 0.2em;
+        font-size: 1.2rem;
+    }
+
+    /* pronto deprecado */
+    .recuadro .btn, .lista-documentos li .btn {
+        min-width: 60px;
+    }
+    .medio-contenedor {
+        padding: 0 0.7em;
+    }
+
+    .medio-contenedor iframe {
+        height: calc(100vh - 20em);
+    }
+
+    .modal .acciones > * {
+        width: 125px;
+        font-size: 1.3em;
+    }
+    
+    .medio-contenedor .acciones > *,  .contenedor .acciones > *{
+        width: 125px;
+        font-size: 1.3em;
+    }
+
+    section .div-perfil progress {
+        height: 22px;
+    }
+
+    .div-formulario.full {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .div-formulario.full strong, .div-formulario.full hr, .div-formulario.full .validation-summary-errors {
+        grid-column: span 2;
+    }
+
+    .div-formulario.full label.txt {
+        grid-column-start: 1;
+    }
+
+}
+
+
+@media (min-width : 720px) {
+    
+    header label {
+        font-size: 15px;
+    }
+
+    header img {
+        height: 63px;
+        margin: 0.2em 0;
+    }
+
+    main .section-filtros form {
+        font-size: 1.1em;
+    }
+
+    main .section-tabla > div:first-child i {
+        font-size: 32px;
+    }
+
+    .medio-contenedor {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+
+    .medio-contenedor iframe {
+        max-width: 690px;
+        justify-self: start;
+        margin: 0.6em 0.3em 0 5%;
+    }
+
+    .overlay .modal label {
+        font-size: 1.2em;
+    }
+
+    .medio-contenedor .acciones, .contenedor .acciones {
+        margin: 0.25em 1em;
+        grid-column: span 2;
+        grid-row: 2;
+    }
+
+    .medio-contenedor .div-formulario {
+        align-self: self-start;
+        width: calc(100% - 1em);
+        order: 1;
+    }
+
+
+
+    .modal form, .div-formulario, .modal form label, .div-formulario label, .modal form input, .modal form textarea, .modal form select, .div-formulario input[type="text"], .div-formulario textarea, .modal form input[type="file"], .div-formulario input[type="file"], .div-formulario input, .div-formulario select  {
+        font-size: 1.2rem;
+    }
+
+    section .recuadro, .lista-documentos li {
+        padding: 0.6em 0.8em;
+    }
+
+    section .div-perfil {
+        padding: 1.4em;
+    }
+
+    section .div-perfil strong {
+        font-size: 1.7em;
+    }
+
+    section .div-perfil span {
+        font-size: 1.3em;
+    }
+
+    section .div-perfil span:nth-child(3) {
+        margin-top: 9px;
+    }
+
+    section .div-perfil div {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    
+
+}
+
+
+@media (min-width : 1100px) { 
+    
+    main .section-dashboard div {
+        font-size: 1.35em;
+        
+    } 
+
+    main .section-dashboard div > *:last-child {
+        font-size: 1.65em;
+    }
+    
+    main .btn {
+        font-size: 1.2em;
+        margin: 0.5em 0.9em;
+    }
+    
+    header nav ul button, header nav ul a {
+        font-size: 1.2em;
+    }
+
+    .recuadro strong{
+        font-size: 1.7em;
+    }
+
+    .recuadro span{
+        font-size: 1.33em;
+    }
+    
+    .recuadro .btn {
+        min-width: 70px;
+        font-size: 1.28rem;
+    }
+
+    section .div-perfil div button{
+        margin: 0.4em 0;
+    }
+
+    .medio-contenedor .acciones > *, .contenedor .acciones > *  {
+        width: 135px;
+        font-size: 1.4em;
+    }
+
+    /* .modal form, .div-formulario, .modal form label, .div-formulario label, .modal form input, .modal form textarea, .div-formulario input[type="text"], .div-formulario textarea, .modal form input[type="file"], .div-formulario input[type="file"], .div-formulario input, .div-formulario select  {
+        font-size: 1.2rem;
+    } */
+
+    section .div-perfil strong {
+        font-size: 1.8em;
+    }
+
+    section .div-perfil span {
+        font-size: 1.4em;
+    }
+
+    section .div-perfil progress {
+        height: 24px;
+    }
+
+
+
+    main .section-filtros form {
+        grid-template-columns: 1fr 1.2fr 1fr 1.3fr 1fr 1.3fr;
+        padding: 0.7em 0.4em 0.8em 0.4em;
+        gap: 7px 5px;
+    }
+
+    main .section-filtros form input[type="button"] {
+        grid-column: 6;
+        padding: 1px 0;
+    }
+
+    .div-formulario.full {
+        display: grid;
+        grid-template-columns: 1fr 1fr 0.9fr 1fr 1fr 1fr 1fr 1fr 0.9fr 1fr 1fr 1fr;
+        gap: 10px 8px;
+    }
+
+    .div-formulario.full strong, .div-formulario.full hr, .div-formulario.full .validation-summary-errors {
+        grid-column: span 12;
+    }
+
+    .div-formulario.full hr {
+        margin: 1.1em 0;
+    }
+
+    .div-formulario.full label {
+        grid-column: span 3;
+        vertical-align: middle;
+        margin: 5px 0 0 5%;
+    }
+    
+    .div-formulario.full label.evaluacion {
+        grid-column: span 9;
+    }
+
+    .div-formulario.full label.txt {
+        grid-column: 1/4;
+    }
+
+    .div-formulario.full input.wide  {
+        grid-column: 4/13;
+    }
+    .div-formulario.full button.wide,   .div-formulario.full a.wide{
+        grid-column: 4/13;
+        margin: 0;
+        width: 100%;
+    }
+    
+    .div-formulario.full input {
+        grid-column: span 3;
+        padding: 4px;
+    }
+
+    .div-formulario.full input[type="date"], .div-formulario.full select, .div-formulario.full fieldset {
+        grid-column: span 3;
+        max-height: 31px;
+    }
+
+    .div-formulario.full textarea {
+        grid-column: 4/13;
+        min-height: 30px;
+    }
+
+    .div-formulario.full fieldset label {
+        margin: 0 6px 0 0;
+    }
+}
+
+
+
+
+
+
+

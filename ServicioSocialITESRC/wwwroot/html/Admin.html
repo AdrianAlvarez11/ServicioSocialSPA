@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <title>Servicio social</title>
+    <link href="/css/index.css?v=198" rel="stylesheet">
+    
+    <script src="/scripts/firma.js?v=19"></script>
+    <script src="/scripts/admin.js?v=122" defer></script>
+    <script src="/scripts/pwa.js?v=9" defer></script>
+</head>
+<body class="ui-spa " data-role="admin">
+    <header>
+        <button type="button" id="label-navigation" class="icon-button" aria-label="Abrir menú" aria-expanded="false"><i class="fas fa-bars fa-2x text-primary"></i></button>
+        <nav class="invisible">
+            <ul>
+                <li class="admin-nav-group-label admin-nav-group-first" role="presentation"><span>Expediente</span></li>
+                <button data-target="expediente"> <i class="fa-solid fa-folder-open"></i> Expediente</button>
+                <li class="admin-nav-group-label" role="presentation"><span>Validación de documentos</span></li>
+                <button data-target="validacion_solicitud" id="validarSolicitud"> <i class="fa-solid fa-file-import"></i> Solicitudes</button>
+                <button data-target="validacion_carta_compromiso"> <i class="fa-solid fa-handshake"></i> Carta compromiso</button>
+                <button data-target="validacion_carta_presentacion"> <i class="fa-regular fa-id-card"></i> Carta presentación</button>
+                <button data-target="validacion_reportes"> <i class="fa-solid fa-file-lines"></i> Reportes</button>
+                <button data-target="validacion_carta_terminacion"> <i class="fa-solid fa-file-signature"></i> Carta terminación</button>
+                <li class="admin-nav-group-label" role="presentation"><span>Gestión</span></li>
+                <button data-target="gestion_constancias"> <i class="fa-solid fa-award"></i> Gestión de constancias</button>
+                <button data-target="firma_Digital"> <i class="fa-solid fa-pen-nib"></i> Gestión administrativa</button>
+            </ul>
+            <button class="cerrar-sesion">   <i class="fas fa-sign-out-alt me-2"></i> Cerrar sesión</button>
+        </nav>
+
+        <a data-target="validacion_solicitud" href="/html/Admin.html#validacion_solicitud" aria-label="Ir al inicio de administrador"><img src="/imgs/logo-itesrc.png" alt="Escudo del ITESRC" width="48" height="48"><span>ITESRC</span></a>
+    </header>
+
+
+    <main>
+        <section id="dashboard" hidden>
+            <h2>Dashboard de métricas</h2>
+            <div class="section-dashboard">
+                <div>
+                    <span>Alumnos registrados en el sistema</span>
+                    <span id="total-alumnos-registrados">--</span>
+                </div>
+                <div>
+                    <span>Alumnos con trámite en proceso</span>
+                    <span id="total-alumnos-tramite-proceso">--</span>
+                </div>
+                <div>
+                    <span>Alumnos con trámite liberado</span>
+                    <span id="total-alumnos-tramite-liberado">--</span>
+                </div>
+                <div>
+                    <span>Reportes bimestrales pendientes de revisión</span>
+                    <span id="total-reportes-pendientes">--</span>
+                </div>
+                <div>
+                    <span>Solicitudes pendientes de revisión</span>
+                    <span id="total-solicitudes-pendientes">--</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="validacion_solicitud" hidden>
+            <h2>Solicitudes</h2>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Solicitudes pendientes</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table>
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-pendientes">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Solicitudes rechazadas</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table class="table-validar">
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-rechazadas">
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="revision_solicitud" hidden>
+            <h2>Solicitud de servicio social</h2>
+            <form class="contenedor">
+                <div class="div-formulario full">
+                    <strong>Datos personales</strong>
+
+                    <label for="nombre_completo">Nombre completo:</label>
+                    <input id="nombre_completo" type="text" required>
+
+                    <label for="sexo">Sexo:</label>
+                    <select id="sexo" required>
+                        <option value="" selected disabled hidden>Selecciona un sexo</option>
+                        <option value="H">Hombre</option>
+                        <option value="M">Mujer</option>
+                    </select>
+
+
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" required>
+                    <label for="domicilio">Domicilio:</label>
+                    <textarea id="domicilio" required></textarea>
+
+                    <hr>
+
+                    <strong>Datos escolares</strong>
+
+                    <label for="num_control">Numero de control:</label>
+                    <input type="text" id="num_control" required>
+
+                    <label for="correo">Correo institucional:</label>
+                    <input type="email" id="correo" required>
+
+                    <label for="carrera">Carrera:</label>
+                    <select id="carrera" required>
+                        <option value="" selected disabled hidden>Carrera</option>
+                    </select>
+
+                    <label for="periodo">Periodo:</label>
+                    <input type="text" id="periodo" required>
+
+                    <label for="semestre">Semestre:</label>
+                    <select id="semestre" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                        <option>12</option>
+                    </select>
+
+                    <hr>
+
+                    <strong>Datos del Programa de servicio social</strong>
+
+                    <label for="dependencia">Dependencia:</label>
+                    <input type="text" id="dependencia" list="lista-dependencias" required>
+                    <datalist id="lista-dependencias"></datalist>
+
+                    <label for="titular">Titular de la dependecia:</label>
+                    <input type="text" id="titular" required>
+
+                    <label for="puesto">Puesto:</label>
+                    <input type="text" id="puesto" required>
+
+                    <label for="modalidad">Modalidad</label>
+
+                    <select id="modalidad">
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Interno</option>
+                        <option>Externo</option>
+                    </select>
+
+                    <label for="lugar">Lugar (Dirección completa):</label>
+                    <textarea id="lugar" required></textarea>
+
+
+                    <label for="programa">Nombre del programa:</label>
+                    <input type="text" id="programa" class="wide" required>
+
+                    <label for="programa_actividades">Programa de actividades:</label>
+                    <textarea id="programa_actividades" required></textarea>
+
+
+                    <label for="tipo_programa">Tipo de programa:</label>
+                    <select id="tipo_programa">
+                        <option value="" selected disabled hidden>--</option>
+
+                    </select>
+
+
+                    <label for="fecha_inicio">Fecha de inicio:</label>
+                    <input type="date" id="fecha_inicio" required>
+
+                    <label for="fecha_terminacion">Fecha de terminación:</label>
+                    <input type="date" id="fecha_terminacion" required>
+
+                    <label for="observaciones" class="txt">Observaciones:</label>
+                    <textarea id="observaciones"></textarea>
+
+                    <div class="validation-summary-errors"></div>
+                </div>
+
+                <div class="acciones" id="botonera_solicitud">
+                    <button class="cancel" data-target="validacion_solicitud">Volver</button>
+                    <button class="reject" type="button">Rechazar</button>
+                    <button type="submit">Aceptar</button>
+                </div>
+            </form>
+        </section>
+
+
+
+        <section id="validacion_carta_compromiso" hidden>
+            <h2>Validación de carta compromiso</h2>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Cartas compromiso pendientes</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table>
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Cartas compromiso rechazadas</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table class="table-validar">
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="revision_carta_compromiso" hidden>
+            <h2>Carta compromiso</h2>
+            <div class="student-card ui-document-student"><h2></h2><p></p></div>
+            <form>
+                <div class="medio-contenedor">
+                    <div class="cc-file-card">
+                        <h3>Archivo firmado</h3>
+                        <div class="cc-file-row">
+                            <a class="cc-preview-link" href="#" target="_blank" rel="noopener" aria-label="Descargar PDF" aria-disabled="true"><div class="cc-file-thumb" aria-hidden="true"><span>CARTA COMPROMISO</span><i></i><i></i><i></i><i></i></div></a>
+                            <div class="cc-file-meta"><strong>Carta compromiso firmada</strong><span>PDF · Documento firmado</span><span>1 archivo</span></div>
+                            <a class="button secondary cc-open-pdf" href="#" target="_blank" rel="noopener" aria-disabled="true">Descargar PDF</a>
+                        </div>
+                    </div>
+
+                    <div class="div-formulario full">
+                        <!--<strong>Instrucciones para cargar este documento:</strong>
+                        <ol>
+                            <li>Generar un PDF con sus datos.</li>
+                            <li>Verificar la información.</li>
+                            <li>Descargar e imprimir el documento.</li>
+                            <li>Firmar.</li>
+                            <li>Cargar.</li>
+                        </ol>-->
+
+                        <!--<label>Generar PDF:</label>
+                        <a class="btn" target="_blank">Generar PDF</a>-->
+
+                        <!--<label for="carta_compromiso_firmada">Archivo firmado:</label>
+                        <input id="carta_compromiso_firmada" type="file" required accept="application/pdf" />
+                        <div class="validation-summary-errors"></div>-->
+                        <label for="motivo_rechazo_cc" class="txt">Motivo de rechazo (solo si se rechaza):</label>
+                        <textarea id="motivo_rechazo_cc"></textarea>
+                    </div>
+
+                    <div class="acciones">
+                        <button type="button" class="cancel" data-target="validacion_carta_compromiso">Cancelar</button>
+                        <button type="button" class="reject">Rechazar</button>
+                        <button type="submit">Aceptar</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+
+
+        <section id="validacion_carta_presentacion" hidden>
+            <h2>Validación de carta de presentación</h2>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Cartas pendientes</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table>
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Cartas rechazadas</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table class="table-validar">
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="revision_carta_presentacion" class="cc-review-layout" hidden>
+            <h2>Carta presentación</h2>
+            <div class="student-card ui-document-student"><h2></h2><p></p></div>
+            <form>
+                <div class="medio-contenedor">
+                    <div class="cc-file-card">
+                        <h3>Archivo firmado</h3>
+                        <div class="cc-file-row">
+                            <a class="cc-preview-link" href="#" target="_blank" rel="noopener" aria-label="Descargar PDF" aria-disabled="true"><div class="cc-file-thumb" aria-hidden="true"><span>CARTA PRESENTACIÓN</span><i></i><i></i><i></i><i></i></div></a>
+                            <div class="cc-file-meta"><strong>Carta de presentación firmada</strong><span>PDF · Documento firmado</span><span>1 archivo</span></div>
+                            <a class="button secondary cc-open-pdf" href="#" target="_blank" rel="noopener" aria-disabled="true">Descargar PDF</a>
+                        </div>
+                    </div>
+
+                    <!--<div class="div-formulario">
+                        <strong>Instrucciones para cargar este documento:</strong>
+                        <ol>
+                            <li>Pedir tu carta en el departamento de vinculación.</li>
+                            <li>Verificar la información.</li>
+                            <li>Firma de la dependencia.</li>
+                            <li>Cargar.</li>
+                        </ol>
+
+
+                        <label for="carta_presentacion_firmada">Archivo firmado:</label>
+                        <input id="carta_presentacion_firmada" type="file" required accept="application/pdf" />
+                        <div class="validation-summary-errors"></div>-->
+
+                        <div class="div-formulario full">
+                            <label for="motivo_rechazo_cp" class="txt">Motivo de rechazo:</label>
+                            <textarea id="motivo_rechazo_cp"></textarea>
+                        </div>
+
+                        <div class="acciones">
+                            <button class="cancel" data-target="validacion_carta_presentacion">Cancelar</button>
+                            <button type="button" class="reject">Rechazar</button>
+                            <button type="submit">Aceptar</button>
+                        </div>
+                    <!--</div>-->
+                </div>
+            </form>
+        </section>
+
+
+
+        <section id="validacion_reportes" hidden>
+            <h2>Validación de reporte bimestral</h2>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Reportes pendientes</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table>
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Reportes rechazados</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table class="table-validar">
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="revision_reporte" hidden>
+            <h2>Reporte bimestral</h2>
+            <form class="contenedor">
+
+                <div class="div-formulario full">
+                    <strong>Datos generales</strong>
+
+                    <label for="no_reporte">Reporte numero:</label>
+                    <input type="number" id="no_reporte" class="read-only" readonly>
+
+                    <label for="inicio_periodo">Inicio del periodo:</label>
+                    <input type="date" id="inicio_periodo" required>
+
+                    <label for="fin_periodo">Fin del periodo:</label>
+                    <input type="date" id="fin_periodo" required>
+
+                    <label for="horas">Horas reportadas:</label>
+                    <input type="number" id="horas" required>
+
+                    <label for="descripcion_act" class="txt">Descripción de actividades:</label>
+                    <textarea id="descripcion_act" required></textarea>
+
+
+                    <hr>
+
+                    <strong>Evaluación de actividades por el prestador de servicios</strong>
+
+                    <label for="evaluacion_actividades_1" class="evaluacion">¿Consideras importante la realización del Servicio Social? </label>
+                    <select id="evaluacion_actividades_1" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_2" class="evaluacion">¿Consideras que las actividades que realizaste son pertinentes a los fines del Servicio Social? </label>
+                    <select id="evaluacion_actividades_2" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_3" class="evaluacion">¿Consideras que las actividades que realizaste contribuyen a tu formación integral?</label>
+                    <select id="evaluacion_actividades_3" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_4" class="evaluacion">¿Contribuiste en actividades de beneficio social comunitario?</label>
+                    <select id="evaluacion_actividades_4" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_5" class="evaluacion">¿Contribuiste en actividades de protección al medio ambiente? </label>
+                    <select id="evaluacion_actividades_5" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_6" class="evaluacion">¿Cómo consideras que las competencias que adquiriste en la escuela contribuyeron a atender asertivamente las actividades de servicio social?</label>
+                    <select id="evaluacion_actividades_6" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_7" class="evaluacion">¿Consideras que sería factible continuar con este proyecto de Servicio Social a un proyecto de Residencias Profesionales, proyecto integrador, proyecto de investigación o desarrollo tecnológico?</label>
+                    <select id="evaluacion_actividades_7" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_8" class="evaluacion">¿Recomendarías a otro estudiante realizar su Servicio Social en la dependencia donde lo realizaste? </label>
+                    <select id="evaluacion_actividades_8" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="evaluacion_actividades_observaciones" class="txt">Observaciones:</label>
+                    <textarea id="evaluacion_actividades_observaciones"></textarea>
+
+                    <hr>
+
+                    <strong>Autoevaluación cualitativa del prestador de servicios</strong>
+
+                    <label for="autoevaluacion_1" class="evaluacion">Cumplí en tiempo y forma con las actividades encomendadas alcanzando los objetivos. </label>
+                    <select id="autoevaluacion_1" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_2" class="evaluacion">Trabajé en equipo y me adapté a nuevas situaciones.</label>
+                    <select id="autoevaluacion_2" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_3" class="evaluacion">Mostré liderazgo en las actividades encomendadas.</label>
+                    <select id="autoevaluacion_3" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_4" class="evaluacion">Organicé mi tiempo y trabajé de manera proactiva.</label>
+                    <select id="autoevaluacion_4" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_5" class="evaluacion">Interpreté la realidad y me sensibilicé aportando soluciones a la problemática con la actividad complementaria.</label>
+                    <select id="autoevaluacion_5" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_6" class="evaluacion">Realicé sugerencias innovadoras para beneficio o mejora del programa en el que participa.</label>
+                    <select id="autoevaluacion_6" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_7" class="evaluacion">Tuve iniciativa para ayudar en las actividades encomendadas y mostré espíritu de servicio.</label>
+                    <select id="autoevaluacion_7" required>
+                        <option value="" selected disabled hidden>--</option>
+                        <option>Insuficiente</option>
+                        <option>Suficiente</option>
+                        <option>Bueno</option>
+                        <option>Notable</option>
+                        <option>Excelente </option>
+                    </select>
+
+                    <label for="autoevaluacion_observaciones" class="txt">Observaciones:</label>
+                    <textarea id="autoevaluacion_observaciones"></textarea>
+
+                    <hr>
+
+                    <strong>Datos del evaluador</strong>
+
+                    <label for="nombre_evaluador">Nombre del evaluador:</label>
+                    <input type="text" id="nombre_evaluador" class="wide" required>
+
+                    <label for="cargo_evaluador">Cargo del evaluador:</label>
+                    <input type="text" id="cargo_evaluador" required>
+
+                    <label for="fecha_evaluacion">Fecha de evaluación:</label>
+                    <input type="date" id="fecha_evaluacion" required>
+                    <label for="observaciones_evaluador">Observaciones:</label>
+                    <input type="text" id="observaciones_evaluador">
+
+
+                </div>
+
+            </form>
+            <form class="contenedor">
+                <div class="medio-contenedor">
+                    <div class="report-pdf-card">
+                        <h2>PDF firmado</h2>
+                        <div class="signed-file cc-file-row">
+                            <a class="cc-preview-link" href="#" target="_blank" rel="noopener" aria-label="Descargar reporte firmado en PDF" aria-disabled="true"><div class="cc-file-thumb pdf-thumbnail-real"><span class="pdf-thumbnail-status">Vista previa no disponible</span></div></a>
+                            <div class="signed-meta cc-file-meta"><strong>Reporte bimestral firmado</strong><span>PDF · Documento firmado</span><span></span></div>
+                            <a class="button secondary pdf-link cc-open-pdf" href="#" target="_blank" rel="noopener" aria-disabled="true">Descargar PDF</a>
+                        </div>
+                    </div>
+
+                    <div class="div-formulario">
+
+                        <label for="motivo_rechazo_reporte" class="txt">Motivo de rechazo:</label>
+                        <textarea id="motivo_rechazo_reporte"></textarea>
+
+                        <label for="calificacion_reporte">Calificación del reporte:</label>
+                        <input type="number" id="calificacion_reporte" min="0" max="4" step="1" required>
+                    </div>
+                </div>
+                <div class="acciones">
+                    <button type="button" class="cancel" data-target="validacion_reportes">Cancelar</button>
+                    <button type="button" class="reject">Rechazar</button>
+                    <button type="submit">Aceptar</button>
+                </div>
+            </form>
+        </section>
+
+
+
+        <section id="gestion_constancias" hidden>
+            <h2>Gestión de constancias</h2>
+
+            <button type="button" class="btn abrir-modal" data-target="creacion_constancias"><i class="fa-solid fa-circle-plus"></i> Crear constancia</button>
+
+            <div class="section-filtros">
+                <h3>Búsqueda</h3>
+                <form id="formFiltrosConstancias">
+                    <label for="filtro_constancia_busqueda">Constancia o alumno:</label>
+                    <input id="filtro_constancia_busqueda" type="text">
+
+                    <label for="filtro_constancia_carrera">Carrera:</label>
+                    <select id="filtro_constancia_carrera">
+                        <option value="">Todas</option>
+                    </select>
+
+                    <label for="filtro_constancia_estado">Estado:</label>
+                    <select id="filtro_constancia_estado">
+                        <option value="true">Activas</option>
+                        <option value="false">Desactivadas</option>
+                        </select>
+
+                    <label for="filtro_constancia_horas">Horas:</label>
+                    <select id="filtro_constancia_horas">
+                        <option value="">Todas</option>
+                        <option value="0-40">Hasta 40 horas</option>
+                        <option value="41-">Más de 40 horas</option>
+                    </select>
+
+                    <label for="filtro_constancia_fecha">Fecha:</label>
+                    <select id="filtro_constancia_fecha"><option value="">Todas las fechas</option></select>
+                    <input id="btnBuscarConstancias" type="button" value="Buscar" class="submit">
+                </form>
+            </div>
+
+            <div class="section-tabla">
+                <h3 hidden>Constancias <span id="totalConstanciasAdmin"></span></h3>
+                <table class="table-constancias">
+                    <colgroup>
+                        <col style="width:38%" />
+                        <col style="width:9%" />
+                        <col style="width:17%" />
+                        <col style="width:27%" />
+                        <col style="width:9%" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th data-orden-constancia="nombreDocumento">Constancia</th>
+                            <th data-orden-constancia="horas">Horas</th>
+                            <th data-orden-constancia="fechaRegistro">Fecha</th>
+                            <th><span class="long-label">Alumnos asignados</span><span class="short-label"><span class="mobile-label-full">Alumnos</span><span class="mobile-label-compact">Alum.</span></span></th>
+                            <th><span class="sr-only">Acciones</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-constancias"></tbody>
+                </table>
+            </div>
+
+            <p id="constancias-count" class="counter" role="status"></p>
+        </section>
+
+        <section id="creacion_constancias" hidden>
+            <h2>Crear constancia</h2>
+            <form id="formConstancia" enctype="multipart/form-data">
+                <div class="form-card certificate-form-card">
+                    <input id="id_constancia" name="Id" type="hidden">
+                    <div class="certificate-fields">
+                        <div class="field"><label for="nombre_constancia">Nombre de la constancia</label><input id="nombre_constancia" name="NombreDocumento" type="text" maxlength="120" placeholder="Ej. Constancia de participación" required></div>
+                        <div><div class="field"><label for="horas_constancia">Horas</label><input id="horas_constancia" name="Horas" type="number" placeholder="Ej. 80" min="1" max="500" step="1" aria-describedby="certificate-hours-help" required></div><p class="helper" id="certificate-hours-help">De 1 a 500 horas</p></div>
+                    </div>
+                    <div class="certificate-file"><p class="block-label">Archivo de constancia</p>
+                        <div class="file-upload"><span class="file-symbol"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l4 4v16H6V2zm9 0v5h4M9 12h7M9 16h5"/></svg></span><div class="upload-meta"><strong id="cert-file-name">Seleccionar archivo de constancia</strong><p id="cert-file-info">PDF · Máximo 10 MB</p></div><button type="button" id="pick-certificate-pdf" class="button secondary">Seleccionar PDF</button><input id="constancia" name="Archivo" type="file" required accept="application/pdf,.pdf" hidden></div>
+                    </div>
+                    <div class="student-assignment-section ui-assignment"><div class="section-heading"><p class="block-label">Alumnos seleccionados</p><button type="button" class="button secondary" id="select-students">Asignar</button></div><div id="selected-students" class="ui-assigned-preview"></div><button type="button" class="student-selection-summary" id="mobile-select-students"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="7" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m0-15a3 3 0 0 1 0 6m4 9v-3a6 6 0 0 0-2-4"/></svg><span><strong>0 alumnos seleccionados</strong><small>Asignar alumnos</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 5 7 7-7 7"/></svg></button></div>
+                    <textarea id="alumnos" name="NumeroControles" hidden></textarea>
+                    <div id="erroresConstancia" class="validation-summary-errors" role="alert"></div>
+                </div>
+                <div class="acciones review-actions certificate-save-actions"><button type="button" class="cancel" data-target="gestion_constancias">Cancelar</button><button type="submit" class="button primary" id="save-certificate" disabled>Asignar</button></div>
+            </form>
+        </section>
+        <section id="seleccionar_alumnos_constancia" hidden>
+            <button type="button" id="selection-back" class="detail-back ui-back">Volver</button><h2>Seleccionar alumnos</h2>
+            <div class="selection-card"><div class="selection-toolbar"><div class="search"><input id="selection-search" type="search" placeholder="Nombre o número de control" aria-label="Buscar alumnos"><button type="button" id="selection-search-button" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button></div><button type="button" class="button primary" id="confirm-selection">Confirmar selección</button></div><div id="selection-results"></div><p class="sr-only" id="selection-status" role="status" aria-live="polite"></p></div>
+        </section>
+
+        <div id="modalEliminarConstancia" class="overlay invisible">
+            <div class="modal"><h2>Desactivar constancia</h2><p id="nombreConstanciaDesactivar" class="certificate-confirm-name"></p><p class="certificate-confirm-impact">Se descontarán las horas de los trámites activos. Los expedientes cerrados conservarán su historial.</p><p id="impactoConstanciaDesactivar" class="sr-only"></p><div class="acciones"><button type="button" class="button secondary cancel">Cancelar</button><button type="button" class="button danger reject" id="btnConfirmarEliminarConstancia">Desactivar</button></div></div>
+        </div>
+        <div id="modalReactivarConstancia" class="overlay invisible">
+            <div class="modal"><h2>Activar constancia</h2><p id="nombreConstanciaReactivar" class="certificate-confirm-name"></p><p class="certificate-confirm-impact">Se restablecerá la constancia para los alumnos asignados con trámite activo.</p><p id="impactoConstanciaReactivar" class="sr-only"></p><div class="acciones"><button type="button" class="button secondary cancel">Cancelar</button><button type="button" class="button primary submit" id="btnConfirmarReactivarConstancia">Activar</button></div></div>
+        </div>
+
+        <section id="alumnos_constancia" hidden>
+            <button type="button" class="detail-back ui-back" data-target="gestion_constancias">Volver</button>
+            <h2 id="tituloAlumnosConstancia">Alumnos asignados</h2>
+            <p class="page-subtitle" id="subtituloAlumnosConstancia"></p>
+            <p class="assigned-summary" id="resumenAlumnosConstancia"></p>
+            <div class="table-card students-table">
+                <table><colgroup><col class="student-col"><col class="control-col"><col class="career-col"></colgroup>
+                    <thead><tr><th>Alumno</th><th class="student-control">No. de control</th><th>Carrera</th></tr></thead>
+                    <tbody id="tbodyAlumnosConstancia"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="validacion_carta_terminacion" hidden>
+            <h2>Validación de carta de terminación</h2>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Cartas pendientes</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table>
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-tabla">
+                <div>
+                    <h3>Cartas rechazadas</h3>
+                    <i class="fa-solid fa-1x fa-chevron-down btn-toggle"></i>
+                </div>
+                <div class="div-table-wrap">
+                    <table class="table-validar">
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:30%" />
+                            <col style="width:30%" />
+                            <col style="width:20%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>No. de control</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="revision_carta_terminacion" hidden>
+            <h2>Carta de terminación</h2>
+            <div class="student-card ui-document-student"><h2></h2><p></p></div>
+            <form>
+                <div class="medio-contenedor">
+                    <div class="cc-file-card"><h3>Archivo firmado</h3><div class="cc-file-row">
+                        <a class="cc-preview-link" href="#" target="_blank" rel="noopener" aria-label="Descargar PDF" aria-disabled="true"><div class="cc-file-thumb" aria-hidden="true"></div></a>
+                        <div class="cc-file-meta"><strong>Carta de terminación firmada</strong><span>PDF · Documento firmado</span><span>1 archivo</span></div>
+                        <a class="button secondary cc-open-pdf" href="#" target="_blank" rel="noopener" aria-disabled="true">Descargar PDF</a>
+                    </div></div>
+                    <div class="div-formulario full"><label for="motivo_rechazo_ct" class="txt">Motivo de rechazo (solo si se rechaza)</label><textarea id="motivo_rechazo_ct"></textarea><div class="validation-summary-errors"></div></div>
+                    <div class="acciones"><button type="button" class="cancel" data-target="validacion_carta_terminacion">Cancelar</button><button type="button" class="reject">Rechazar</button><button type="submit">Aceptar</button></div>
+                </div>
+            </form>
+        </section>
+
+        <section id="expediente" hidden>
+            <h2>Gestión de expedientes</h2>
+
+            <button class="btn abrir-modal" data-modal="añadirAlumno"><i class="fa-solid fa-user-plus"></i> Añadir alumno</button>
+
+            <div class="section-filtros">
+                <h3>Búsqueda</h3>
+                <form>
+                    <label for="filtro_carrera">Carrera:</label>
+                    <select id="filtro_carrera">
+                        <option value="">Todas</option>
+                    </select>
+
+                    <label for="filtro_estado">Estado:</label>
+                    <select id="filtro_estado">
+                        <option value="">Todos</option>
+                    </select>
+
+                    <label for="filtro_anio_ingreso">Año de ingreso:</label>
+                    <select id="filtro_anio_ingreso">
+                        <option value="">Todos</option>
+                    </select>
+
+                    <label for="filtro_anio_fin">Año de finalización:</label>
+                    <select id="filtro_anio_fin">
+                        <option value="">Todos</option>
+                    </select>
+
+                    <label for="inptAlumno">Alumno:</label>
+                    <input type="text" id="inptAlumno">
+                    <input type="button" id="btnBuscar" value="Buscar" class="submit">
+                </form>
+            </div>
+
+            <div class="section-tabla">
+                <h3>Expedientes de alumnos</h3>
+                <table class="table-expediente">
+                    <colgroup>
+                            <col class="expediente-name-col" style="width:36%" />
+                            <col class="expediente-control-col" style="width:16%" />
+                            <col style="width:29%" />
+                            <col style="width:19%" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Alumno</th>
+                            <th class="desktop-control">No. de control</th>
+                            <th>Carrera</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-expedientes">
+                        <tr>
+                            <td colspan="4">Cargando expedientes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav class="paginacion">
+                <button id="btnExpedienteAnterior" type="button"><i class="fa-solid fa-angle-left"></i></button>
+                <span id="lblPaginaExpedientes">1</span>
+                <button id="btnExpedienteSiguiente" type="button"><i class="fa-solid fa-angle-right"></i></button>
+            </nav>
+
+            <div id="añadirAlumno" class="overlay invisible">
+                <div class="modal">
+                    <h2>Añadir alumnos</h2>
+
+                    <form id="formAgregarAlumnos">
+                        <label for="txtAlumnos">Alumnos seleccionados:</label>
+                        <textarea id="txtAlumnos"></textarea>
+
+                        <small>
+                            Esta es una carga masiva de números de control.
+                            Separe los números de control mediante comas (,).
+                        </small>
+
+                        <div class="validation-summary-errors"></div>
+
+                        <div class="acciones">
+                            <button type="button" class="button secondary cancel">Cancelar</button>
+                            <button type="submit" class="button primary">Añadir</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="expediente_alumno" hidden>
+            <div class="acciones">
+                <button id="btn-regresar-expedientes" type="button" class="detail-back ui-back ui-standard-back" data-ui-back="1" data-standard-back="1" aria-label="Volver al expedientes" data-target="expediente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>Volver</span></button>
+                <button id="btn-historial-cancelados" type="button" class="btn"><i class="fa-solid fa-clock-rotate-left"></i> Historial de trámites cancelados</button>
+                <button id="btn-abrir-cancelar-tramite" type="button" class="btn reject" hidden><i class="fa-solid fa-ban"></i> Cancelar trámite</button>
+            </div>
+            <div class="div-perfil" id="perfil-expediente-alumno"></div>
+            <hr>
+            <div id="documentos-expediente-alumno"></div>
+
+            <div id="modal-deshacer-aprobacion" class="overlay invisible">
+                <div class="modal">
+                    <h2 class="warning">¿Deshacer la aprobación y revisar nuevamente?</h2>
+                    <p id="mensaje-deshacer-aprobacion"></p>
+                    <p id="efecto-deshacer-aprobacion"></p>
+                    <div id="error-deshacer-aprobacion" class="validation-summary-errors"></div>
+                    <div class="acciones">
+                        <button id="btn-cancelar-deshacer-aprobacion" class="button secondary cancel" type="button">Regresar</button>
+                        <button id="btn-confirmar-deshacer-aprobacion" class="button primary" type="button">Deshacer y revisar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modal-cancelar-tramite" class="overlay invisible">
+                <div class="modal">
+                    <h2>Cancelar trámite</h2>
+                    <form id="form-cancelar-tramite">
+                        <p>Los documentos permanecerán en el historial, pero el alumno ya no podrá continuar este trámite.</p>
+                        <div id="error-cancelar-tramite" class="validation-summary-errors"></div>
+                        <div class="acciones">
+                            <button class="button secondary cancel" type="button">Regresar</button>
+                            <button class="button danger reject" type="submit">Cancelar trámite</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="historial_tramites_cancelados" hidden>
+            <div class="acciones">
+                <button id="btn-regresar-expediente-alumno" type="button" class="detail-back ui-back ui-standard-back" data-ui-back="1" data-standard-back="1" aria-label="Volver al expediente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>Volver</span></button>
+            </div>
+            <h2>Historial de trámites cancelados</h2>
+            <div class="div-perfil" id="perfil-historial-cancelados"></div>
+            <ul class="lista-tramites" id="lista-historial-cancelados"></ul>
+        </section>
+
+        <section id="expediente_cancelado" hidden>
+            <button id="btn-regresar-historial-cancelados" type="button" class="detail-back ui-back ui-standard-back" aria-label="Volver al historial" data-standard-back="1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>Volver</span></button>
+            <div class="div-perfil" id="perfil-expediente-cancelado"></div>
+            <div id="documentos-expediente-cancelado"></div>
+        </section>
+
+        <section id="documento" hidden></section>
+
+        <div id="gestion-admin-chrome" hidden>
+            <h2>Gestión administrativa</h2>
+            <nav class="tabs">
+                <button type="button" data-target="firma_Digital" class="tab-button active">Firma</button>
+                <button type="button" data-target="header_footer" class="tab-button">Documentos</button>
+                <button type="button" data-target="Gestion_Carreras" class="tab-button">Carreras</button>
+            </nav>
+        </div>
+
+
+        <section id="firma_Digital" hidden>
+
+            <ul class="lista-documentos" data-tipo="firma">
+                <h3>Firma digital</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir firma digital</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-firma"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar firma digital</strong>
+                    <span></span>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-firma"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-subir-firma"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- modal subir firma -->
+            <div id="modal-subir-firma" class="overlay invisible">
+                <div class="modal">
+                    <h2>Cargar firma digital</h2>
+                    <form>
+                        <label for="firma">Firma:</label>
+                        <input name="firma" id="firma" type="file" required accept="image/png, image/jpeg" />
+                        <small>Subir imagenes en formato .png o .jpg. <br> Se recomienda usar resoluciones similares a 2000px x 270px.</small>
+
+                        <div class="validation-summary-errors"></div>
+
+                        <div class="acciones">
+                            <button class="cancel">Cancelar</button>
+                            <button type="submit">Subir</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            <div id="modal-ver-firma" class="overlay invisible">
+                <div class="modal">
+                    <h2>Firma digital</h2>
+                    <form>
+                        <label for="ver_fecha">Última fecha de carga:</label>
+                        <input id="ver_fecha" type="datetime" class="read-only" readonly>
+
+                        <label for="img_firma">Última firma:</label>
+                        <div class="recuadro-imagen">
+                            <img id="img_firma" src="" />
+                        </div>
+
+                        <div class="acciones">
+                            <button class="cancel">Regresar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="header_footer" hidden>
+
+
+            <ul class="lista-documentos" data-tipo="encabezado" data-documento="Reporte">
+                <h3>Encabezado de reporte bimestral</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir encabezado de reporte bimestral</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="Reporte"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar encabezado de reporte bimestral</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-header" data-tipo="encabezado" data-documento="Reporte"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="Reporte"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="encabezado" data-documento="AutoevaluacionPrestador">
+                <h3>Encabezado de autoevaluacion del prestador</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir encabezado de autoevaluacion del prestador</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="AutoevaluacionPrestador"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar encabezado de autoevaluacion del prestador</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-header" data-tipo="encabezado" data-documento="AutoevaluacionPrestador"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="AutoevaluacionPrestador"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="encabezado" data-documento="EvaluacionPrestador">
+                <h3>Encabezado de evaluacion del prestador</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir encabezado de evaluacion del prestador</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="EvaluacionPrestador"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar encabezado de evaluacion del prestador</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-header" data-tipo="encabezado" data-documento="EvaluacionPrestador"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="EvaluacionPrestador"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="encabezado" data-documento="EvaluacionActividades">
+                <h3>Encabezado de evaluacion de actividades</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir encabezado de evaluacion de actividades</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="EvaluacionActividades"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar encabezado de evaluacion de actividades</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-header" data-tipo="encabezado" data-documento="EvaluacionActividades"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="EvaluacionActividades"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="encabezado" data-documento="CartaCompromiso">
+                <h3>Encabezado de carta compromiso</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir encabezado de carta compromiso</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="CartaCompromiso"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar encabezado de carta compromiso</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-header" data-tipo="encabezado" data-documento="CartaCompromiso"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="CartaCompromiso"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="encabezado" data-documento="ConstanciaTerminacion">
+                <h3>Encabezado de constancia de terminación</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir encabezado de constancia de terminación</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="ConstanciaTerminacion"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar encabezado de constancia de terminación</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-header" data-tipo="encabezado" data-documento="ConstanciaTerminacion"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-subir-header" data-tipo="encabezado" data-documento="ConstanciaTerminacion"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <hr />
+
+            <ul class="lista-documentos" data-tipo="pie" data-documento="Reporte">
+                <h3>Pie de pagina de reporte bimestral</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir pie de pagina de reporte bimestral</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-footer" data-tipo="pie" data-documento="Reporte"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar pie de pagina de reporte bimestral</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="Reporte"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="Reporte"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="pie" data-documento="AutoevaluacionPrestador">
+                <h3>Pie de pagina de autoevaluacion del prestador</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir pie de pagina de autoevaluacion del prestador</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-footer" data-tipo="pie" data-documento="AutoevaluacionPrestador"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar pie de pagina de autoevaluacion del prestador</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="AutoevaluacionPrestador"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="AutoevaluacionPrestador"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="pie" data-documento="EvaluacionPrestador">
+                <h3>Pie de pagina de evaluacion del prestador</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir pie de pagina de evaluacion del prestador</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-footer" data-tipo="pie" data-documento="EvaluacionPrestador"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar pie de pagina de evaluacion del prestador</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="EvaluacionPrestador"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="EvaluacionPrestador"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="pie" data-documento="EvaluacionActividades">
+                <h3>Pie de pagina de evaluacion de actividades</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir pie de pagina de evaluacion de actividades</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-footer" data-tipo="pie" data-documento="EvaluacionActividades"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar pie de pagina de evaluacion de actividades</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="EvaluacionActividades"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="EvaluacionActividades"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+            <ul class="lista-documentos" data-tipo="pie" data-documento="CartaCompromiso">
+                <h3>Pie de pagina de carta compromiso</h3>
+                <li data-accion="subir" hidden style="display: none;">
+                    <strong>Subir pie de pagina de carta compromiso</strong>
+                    <button class="btn abrir-modal" data-modal="modal-subir-footer" data-tipo="pie" data-documento="CartaCompromiso"><i class="fas fa-pen"></i> Subir</button>
+                </li>
+                <li data-accion="reemplazar" hidden style="display: none;">
+                    <strong>Reemplazar pie de pagina de carta compromiso</strong>
+                    <p class="document-upload-date"></p>
+                    <div class="acciones">
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="CartaCompromiso"><i class="fa-solid fa-eye"></i> Ver</button>
+                        <button class="btn abrir-modal" data-modal="modal-ver-footer" data-tipo="pie" data-documento="CartaCompromiso"><i class="fa-solid fa-clone"></i> Reemplazar</button>
+                    </div>
+                </li>
+            </ul>
+
+
+
+            <!-- modal subir header -->
+            <div id="modal-subir-header" class="overlay invisible">
+                <div class="modal">
+                    <h2>Cargar encabezado</h2>
+                    <form>
+                        <label for="header">Imagen:</label>
+                        <input name="header" id="header" type="file" required accept="image/png, image/jpeg" />
+
+
+                        <div class="validation-summary-errors"></div>
+
+                        <div class="acciones">
+                            <button type="button" class="cancel">Cancelar</button>
+                            <button type="button" id="btn-probar-encabezado" class="submit"><i class="fa-solid fa-file-pdf"></i> Generar PDF de prueba</button>
+                            <button type="submit">Subir</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="modal-ver-header" class="overlay invisible">
+                <div class="modal">
+                    <h2>Encabezado</h2>
+                    <form>
+                        <label for="img_header">Último encabezado:</label>
+                        <div class="recuadro-imagen">
+                            <img id="img_header" src="" />
+                        </div>
+
+                        <div class="acciones">
+                            <button type="button" class="cancel">Regresar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- modal subir footer -->
+            <div id="modal-subir-footer" class="overlay invisible">
+                <div class="modal">
+                    <h2>Editar pie de página</h2>
+                    <form>
+                        <label for="footer_clave">Clave:</label>
+                        <input name="footer_clave" id="footer_clave" type="text" required>
+
+                        <label for="footer_revision">Fecha de revisión</label>
+                        <input type="month" name="footer_revision" id="footer_revision" required>
+
+                        <div class="validation-summary-errors"></div>
+
+                        <div class="acciones">
+                            <button type="button" class="cancel">Cancelar</button>
+                            <button type="submit">Actualizar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="modal-ver-footer" class="overlay invisible">
+                <div class="modal">
+                    <h2>Editar pie de página</h2>
+                    <form>
+                        <label for="ver_footer_clave">Clave:</label>
+                        <input name="ver_footer_clave" id="ver_footer_clave" type="text" required>
+
+                        <label for="ver_footer_revision">Fecha de revisión</label>
+                        <input type="month" name="ver_footer_revision" id="ver_footer_revision" required>
+
+                        <div class="validation-summary-errors"></div>
+
+                        <div class="acciones">
+                            <button type="button" class="cancel">Cancelar</button>
+                            <button type="submit">Actualizar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="Gestion_Carreras" hidden>
+
+            <div class="section-tabla">
+                <h3>Gestión de carreras</h3>
+
+                <button class="btn abrir-modal" data-modal="modal-crear-carrera"><i class="fas fa-pen"></i> Crear</button>
+
+                <table class="table-carreras">
+                    <colgroup>
+                        <col style="width:40%" />
+                        <col style="width:30%" />
+                        <col style="width:30%" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Carrera</th>
+                            <th>Letra</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="modal-crear-carrera" class="overlay invisible">
+                <div class="modal">
+                    <h2>Crear carrera</h2>
+                    <form>
+                        <label for="crear_carrera">Nombre</label>
+                        <input type="text" id="crear_carrera" maxlength="90" required>
+
+                        <label for="crear_letra">Letra</label>
+                        <select id="crear_letra" required><option value="">Selecciona una letra</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option><option>P</option><option>Q</option><option>R</option><option>S</option><option>T</option><option>U</option><option>V</option><option>W</option><option>X</option><option>Y</option><option>Z</option></select><p class="helper">La letra se usa en el número de control.</p>
+
+                        <div class="validation-summary-errors"></div>
+
+                        <div class="acciones">
+                            <button class="cancel">Cancelar</button>
+                            <button type="submit">Crear</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="modal-editar-carrera" class="overlay invisible">
+                <div class="modal">
+                    <h2>Editar carrera</h2>
+                    <form>
+                        <label for="editar_carrera">Nombre</label>
+                        <input type="text" id="editar_carrera" maxlength="90" required>
+
+                        <label for="editar_letra">Letra</label>
+                        <select id="editar_letra" required><option value="">Selecciona una letra</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option><option>P</option><option>Q</option><option>R</option><option>S</option><option>T</option><option>U</option><option>V</option><option>W</option><option>X</option><option>Y</option><option>Z</option></select><p class="helper">La letra se usa en el número de control.</p>
+
+                        <div class="validation-summary-errors"></div>
+
+                        <div class="acciones">
+                            <button class="cancel">Cancelar</button>
+                            <button type="submit">Actualizar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="modal-eliminar-carrera" class="overlay invisible">
+                <div class="modal">
+                    <h2>Eliminar carrera</h2>
+
+                    <span>¿Está seguro que desea eliminar esta carrera?</span>
+
+                    <form>
+                        <label for="eliminar_carrera">Nombre:</label>
+                        <input type="text" id="eliminar_carrera" readonly>
+
+                        <label for="eliminar_letra">Letra:</label>
+                        <input type="text" id="eliminar_letra" readonly>
+
+                        <div class="validation-summary-errors"></div>
+
+                        <div class="acciones">
+                            <button class="cancel">Cancelar</button>
+                            <button type="submit">Eliminar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+</main>
+</body>
+</html>
