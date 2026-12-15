@@ -95,3 +95,19 @@ La interfaz está construida como páginas HTML estáticas servidas desde `wwwro
 El servidor separa el acceso por rol: las vistas y endpoints de administración requieren el rol `Admin`, mientras que las operaciones del expediente requieren el rol `Alumno`. El inicio de sesión se realiza con Microsoft y la sesión autenticada se mantiene mediante una cookie segura según el entorno.
 
 Las páginas principales son `Login.html`, `Alumno.html` y `Admin.html`. Las rutas de la API se implementan en `Controllers/`, y la lógica de negocio correspondiente se encuentra en `Services/`.
+
+
+
+## Declaración de uso de inteligencia artificial
+
+Se utilizó ChatGPT como apoyo durante el desarrollo del proyecto para:
+
+- Integrar y corregir HTML y CSS del diseño renovado.
+- Corregir la navegación de la SPA.
+- Analizar y orientar la implementación del inicio de sesión institucional con Microsoft, incluido el flujo de autenticación y su integración con la aplicación.
+- Ajustar y generar PDF oficiales.
+- Generar validadores de datos.
+- Analizar e implementar el catálogo vivo de dependencias.
+- Normalizar nombres de alumnos en el frontend.
+- Implementar búsquedas con carga diferida (*lazy loading*).
+- Depurar diversos errores.
