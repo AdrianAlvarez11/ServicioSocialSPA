@@ -28,7 +28,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\CartaPresentacion\" />
     <Folder Include="wwwroot\encabezados\CartaTerminacion\" />
   </ItemGroup>
 
