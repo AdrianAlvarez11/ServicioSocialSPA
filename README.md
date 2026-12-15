@@ -63,7 +63,7 @@ Antes de ejecutar la aplicación, configura una base de datos MySQL remota y reg
 
 | Variable de entorno | Descripción |
 | --- | --- |
-| `ConnectionStrings__LocalConnection` | Cadena de conexión a la base de datos MySQL remota. |
+| `ConnectionStrings__RemoteConnection` | Cadena de conexión a la base de datos MySQL remota. |
 | `AzureAd__ClientSecret` | Secreto de cliente de la aplicación registrada. |
 
 Los demás valores de configuración de Microsoft Entra ID (`AzureAd:TenantId`, `AzureAd:ClientId` y `AzureAd:CallbackPath`) se definen en `appsettings.json` y deben corresponder a la aplicación registrada. En ASP.NET Core, los dos guiones bajos de los nombres de variable de entorno representan dos puntos de la clave de configuración.
