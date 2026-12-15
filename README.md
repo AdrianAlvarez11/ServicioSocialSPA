@@ -1,6 +1,6 @@
 # Sistema de Servicio Social ITESRC
 
-Aplicación web para gestionar los trámites de servicio social del Instituto Tecnológico Superior de la Región Carbonífera (ITESRC). Cuenta con un espacio para alumnos y un panel administrativo para revisar solicitudes, documentos y constancias.
+Aplicación web para gestionar los trámites de servicio social del Instituto Tecnológico de Estudios Superiores de la Región Carbonífera (ITESRC). Cuenta con un espacio para alumnos y un panel administrativo para revisar solicitudes, documentos y constancias.
 
 ## Funcionalidades
 
@@ -18,7 +18,7 @@ Aplicación web para gestionar los trámites de servicio social del Instituto Te
 - Consultar métricas y expedientes.
 - Revisar solicitudes y validar documentos enviados por los alumnos.
 - Administrar constancias y su asignación a alumnos.
-- Gestionar la configuración de documentos institucionales, firmante y carreras.
+- Gestionar la configuración de documentos institucionales, firma digital y carreras.
 - Dar de alta alumnos con casos especiales.
 
 ## Tecnologías
@@ -106,7 +106,7 @@ Se utilizó ChatGPT como apoyo durante el desarrollo del proyecto para:
 - Corregir la navegación de la SPA.
 - Analizar y orientar la implementación del inicio de sesión institucional con Microsoft, incluido el flujo de autenticación y su integración con la aplicación.
 - Ajustar y generar PDF oficiales.
-- Generar validadores de datos.
+- Generar validadores y mappers de datos.
 - Analizar e implementar el catálogo vivo de dependencias.
 - Normalizar nombres de alumnos en el frontend.
 - Implementar búsquedas con carga diferida (*lazy loading*).
